@@ -1,21 +1,12 @@
 # JRM Copilot Context
 
-## Historical snapshot and operational safety
+## Reconciliation and operational safety
 
-This public document is a historical snapshot and may not reflect the current
-JRM design, implementation, testing or deployment. Do not treat the material
-below as current operational instructions.
-
-Private JRM documentation records that Test 1 and Test 2 were decommissioned
-on 7 December 2026 and that a temporary Production-only website release
-workflow was adopted. It also records that Research-to-JRM ingestion was
-disabled and must not be redirected to Production. References below to active
-Test 1 or Test 2 environments, promotion through them, release identities and
-service status are historical.
-
-Verify the authoritative private documentation and live state before acting.
-This notice does not establish current deployment or service health. Production
-changes require explicit authorization.
+This public context was reconciled against private documentation available on
+7 December 2026. The private repository remains authoritative. Dated
+checkpoints and older details in this document are historical, not proof of
+current deployment or service health; verify the private documentation and
+live state before acting. Production changes require explicit authorization.
 
 ## Purpose
 
@@ -43,7 +34,25 @@ Normal clean baseline:
 
 If the observed state differs from `docs/JRM_AS_BUILT.md`, stop and resolve/document the difference before making a consequential change.
 
-## Verified infrastructure anchors
+### Development bootstrap and local assistance
+
+Private source includes a deterministic development bootstrap and a bounded
+local inference/search interface for Copilot. The bootstrap can report Git
+state and read-only Research observations; its optional public-context check
+only inspects committed, manifest-listed regions. It does not publish or prove
+remote freshness or disclosure approval. An empty manifest requires review.
+
+Local model output is untrusted assistance, not evidence of deployment,
+current state or correctness. Search may send query terms to upstream search
+engines, so do not include private JRM data or secrets in search queries.
+Autonomous public-context publication and scheduling are not implemented or
+enabled.
+
+## Historical infrastructure anchors
+
+The following inventory was recorded on 24 November 2026. Test 1 and Test 2
+were subsequently retired; their former paths, services and ports are not
+current deployment targets.
 
 - `jet`: `192.168.0.70`, main website/application/Git/release/deployment host.
 - `jrm-research`: `192.168.0.34`, Research/Agent/Ollama/SearXNG/Valkey host.
@@ -101,28 +110,28 @@ Documentation is part of implementation, not a separate task to complete afterwa
 
 ## Change workflow
 
-For application/admin changes:
+During the temporary Production-only operating mode, Test 1 and Test 2 are
+retired and must not be redeployed or recreated without separate approval.
+Research-to-JRM ingestion remains disabled; do not redirect it to Production.
+The following workflow supersedes the former Test 1/Test 2 promotion sequence.
+
+For application/Admin changes:
 
 1. Verify live health and Git state.
 2. Inspect the relevant current source/configuration.
 3. Create a dedicated feature branch.
 4. Make a narrow change.
-5. Perform syntax/static checks.
-6. Inspect the exact Git diff.
-7. Commit the feature branch.
-8. Get the full commit SHA.
-9. Build one immutable release from that exact SHA.
-10. Deploy that release to Test 1.
-11. Run `jrm-status` and perform functional/browser validation.
-12. Promote the same release to Test 2.
-13. Run `jrm-status` and validate again.
-14. Fast-forward the tested feature into `main`.
-15. Push and verify `main` equals `origin/main`.
-16. Promote the same immutable release to Production through guarded `jrm-deploy`.
-17. Run `jrm-status` immediately and functionally check Production.
-18. Update `docs/JRM_AS_BUILT.md` when material deployed/infrastructure state changes.
+5. Run relevant local tests and syntax/static checks, review the code and exact
+   diff, and verify a consistent Production backup and rollback readiness.
+6. Commit the reviewed feature, fast-forward it into `main`, and push and
+   verify `main` equals `origin/main`.
+7. Build an immutable Production-only release from that exact commit.
+8. With explicit authorization, use guarded `jrm-deploy production`.
+9. Run `jrm-status` and Production smoke checks for `/health`, `/`, and
+   `/book`; stop on unexpected results.
+10. Reconcile the As-Built and Admin Guide with verified changes.
 
-Never rebuild between Test 1, Test 2, and Production.
+Do not edit the live Production release tree directly.
 
 ## Production deployment rule
 
@@ -205,16 +214,18 @@ A JRM change is complete only when the requirements applicable to that change ar
 - Functional Design accurately reflects material functional/scope changes;
 - administrator-visible behaviour has been reviewed against `docs/JRM_ADMIN_GUIDE.md` and changed behaviour is documented;
 - material infrastructure/technical changes are reflected in `docs/JRM_AS_BUILT.md`;
-- application releases use the same immutable release through Test 1, Test 2 and Production;
+- during the temporary Production-only mode, application releases follow the
+  reviewed, tested and guarded Production-only workflow above;
 - guarded Production deployment and post-deployment health/functional checks pass where applicable;
 - final private documentation describes verified reality;
 - public operational documentation is credential/safety checked and synchronised only after the authoritative private documentation is committed.
 
 Do not treat successful code execution alone as completion when the change has an applicable design, operational, deployment or documentation requirement.
 
-## Current checkpoint summary
+## Historical checkpoint summary
 
-At the checkpoint that created this context:
+At the 24 November 2026 checkpoint that created this context, before Test 1
+and Test 2 were retired:
 
 ```text
 Git main/origin:    42a72450ff56950016f2e4a4bad2e7d608dfd8d2
