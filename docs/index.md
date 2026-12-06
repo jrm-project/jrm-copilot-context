@@ -11,6 +11,7 @@ documented_status:
   - The documented website workflow is temporary Production-only.
   - Research-to-JRM ingestion is recorded as disabled.
 live_runtime_state: not_verified_by_this_document
+hosted_copilot_retrieval: not_independently_verified
 private_to_public_sync: manual; no autonomous synchronization is enabled
 production_changes: require explicit authorization
 public_context_scope: curated read-only context; not a private source checkout
@@ -23,6 +24,9 @@ repository is the approved source for the material published here. The
 documents provide context; they do not prove the current application,
 deployment, database, or service state. Historical checkpoints must not be
 treated as live observations.
+
+The public pages and raw Markdown were retrieved using unauthenticated HTTP.
+Retrieval by hosted Microsoft Copilot has not been independently verified.
 
 Before consequential work, consult the operating context and As-Built, run
 the documented `jrm-status` and read-only live checks, and compare the

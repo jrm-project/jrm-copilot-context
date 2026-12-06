@@ -93,6 +93,8 @@ verifies the homepage, document routes, manifest commit, required rendered
 sections, commit-pinned Markdown hashes, internal links and crawler
 restrictions. A failed build or scan does not reach the Pages deployment step,
 leaving the last successful site unchanged.
+The post-deployment check runs after the Pages update; if that check fails, it
+marks the workflow failed but does not automatically roll back the deployment.
 
 The workflow has no private-repository access and does not synchronize
 documentation. Private-to-public synchronization remains a separately
