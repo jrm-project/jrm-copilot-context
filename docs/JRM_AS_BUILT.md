@@ -55,8 +55,10 @@ conflict with this section.
   The results do not establish general accuracy or suitability for
   autonomous publication.
 - The public-context inspector is read-only and has no approved managed
-  regions. An autonomous publisher and schedule have not been implemented or
-  enabled. The recent public notices and reconciliation are manual changes.
+  regions. Automated synchronization from private JRM documentation is not
+  implemented or enabled; the GitHub Pages workflow below only renders
+  already-public Markdown. The recent public notices and reconciliation were
+  manual changes.
 
 ### Provenance and limitations
 
