@@ -130,6 +130,12 @@ def git_blob(commit, relative):
     return _git("show", "{}:{}".format(commit, relative))
 
 
+def raw_markdown_url(commit, relative):
+    return "https://raw.githubusercontent.com/{}/{}/{}".format(
+        PUBLIC_REPOSITORY, commit, relative
+    )
+
+
 def _html_path(site_dir, route):
     return site_dir / Path(route) / "index.html" if route else site_dir / "index.html"
 
@@ -216,11 +222,7 @@ def write_manifest(site_dir, requested_commit=None):
                 "title": title,
                 "path": relative,
                 "html_url": SITE_URL + route,
-                "markdown_url": (
-                    "https://raw.githubusercontent.com/{}/main/{}".format(
-                        PUBLIC_REPOSITORY, relative
-                    )
-                ),
+                "markdown_url": raw_markdown_url(commit, relative),
                 "sha256": hashlib.sha256(content).hexdigest(),
             }
         )

@@ -42,8 +42,9 @@ provides a rendered bootstrap and the approved technical documents:
 
 The Markdown sources remain available in this repository and through GitHub's
 raw-content service. The manifest includes the exact public commit and
-SHA-256 hashes of each committed Markdown document; its private source
-revision is `null` unless independently verifiable.
+commit-pinned raw Markdown URLs and SHA-256 hashes of each committed Markdown
+document; its private source revision is `null` unless independently
+verifiable.
 
 ## Important
 
@@ -104,7 +105,8 @@ python tools/publish_docs.py manifest --site-dir site
 
 The manifest is generated during each build. It records a UTC publication
 timestamp, the checked-out public commit, document paths and public URLs, and
-SHA-256 hashes of the exact committed Markdown blobs. It does not infer a
-private source revision from dates or prose. Verify deployment separately
+commit-pinned raw Markdown URLs and SHA-256 hashes of the exact committed
+Markdown blobs. It does not infer a private source revision from dates or
+prose. Verify deployment separately
 from the Actions run and unauthenticated HTTPS requests to the Pages site,
 raw Markdown, and manifest URLs.
