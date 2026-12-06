@@ -47,8 +47,10 @@ Verify private documentation and live state before acting.
   Benchmark results and limitations are summarized in
   [JRM As-Built](./JRM_AS_BUILT.md); no primary or fallback model was selected
   under the documented health gate.
-- A read-only context inspection tool exists in private source. Autonomous
-  context publication and scheduling are not implemented or enabled.
+- A read-only context inspection tool exists in private source. Automated
+  private-to-public synchronization and scheduling are not implemented or
+  enabled. The separate GitHub Pages workflow renders only committed public
+  Markdown and does not synchronize from private source.
 
 ### Temporary Production-only workflow
 

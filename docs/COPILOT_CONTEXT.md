@@ -45,8 +45,9 @@ remote freshness or disclosure approval. An empty manifest requires review.
 Local model output is untrusted assistance, not evidence of deployment,
 current state or correctness. Search may send query terms to upstream search
 engines, so do not include private JRM data or secrets in search queries.
-Autonomous public-context publication and scheduling are not implemented or
-enabled.
+Private-to-public context synchronization and scheduling are not implemented
+or enabled. The separate GitHub Pages workflow only renders committed public
+Markdown; it does not read or synchronize the private repository.
 
 ## Historical infrastructure anchors
 
