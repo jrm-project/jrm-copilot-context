@@ -4,7 +4,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools import publish_docs
-from tools.publish_docs import APPROVED_FILES, DOCUMENTS, secret_category
+from tools.publish_docs import (
+    APPROVED_FILES,
+    DOCUMENTS,
+    raw_markdown_url,
+    secret_category,
+)
 
 
 class PublicationChecksTests(unittest.TestCase):
@@ -34,6 +39,15 @@ class PublicationChecksTests(unittest.TestCase):
             with self.subTest(sample=sample[:10]):
                 self.assertIsNotNone(secret_category(sample.encode("utf-8")))
                 self.assertNotIn(sample, secret_category(sample.encode("utf-8")))
+
+    def test_raw_markdown_url_is_pinned_to_public_commit(self):
+        commit = "a" * 40
+        url = raw_markdown_url(commit, "docs/COPILOT_CONTEXT.md")
+        self.assertEqual(
+            "https://raw.githubusercontent.com/jrm-project/"
+            "jrm-copilot-context/{}/docs/COPILOT_CONTEXT.md".format(commit),
+            url,
+        )
 
     def test_non_secret_operational_text_is_allowed(self):
         self.assertIsNone(

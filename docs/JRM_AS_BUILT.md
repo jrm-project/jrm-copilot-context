@@ -87,11 +87,11 @@ The public website is
 Copilot context, As-Built, Functional Design and Admin Guide pages are
 generated directly from the public Markdown; the raw files remain accessible
 in the repository. `manifest.json` records the public commit, publication
-timestamp, document paths and URLs, and SHA-256 hashes of each committed
-Markdown blob. Its `source_revision` is `null` because the public documents do
-not establish an exact private source commit. Verify the Pages Actions run
-and unauthenticated HTTP retrieval separately; the public commit or a local
-build alone does not prove deployment.
+timestamp, document paths, commit-pinned raw Markdown URLs, and SHA-256 hashes
+of each committed Markdown blob. Its `source_revision` is `null` because the
+public documents do not establish an exact private source commit. Verify the
+Pages Actions run and unauthenticated HTTP retrieval separately; the public
+commit or a local build alone does not prove deployment.
 
 ## Historical baseline: 24 November 2026
 
