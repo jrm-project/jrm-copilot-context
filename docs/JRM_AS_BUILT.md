@@ -67,6 +67,30 @@ merged, tested, applied to a database or deployed. Individual deployment
 statements above refer to dated private records. The public documentation is
 curated, not an exhaustive mirror.
 
+## Public documentation site: 7 December 2026
+
+The public repository `jrm-project/jrm-copilot-context` publishes this
+allowlisted Markdown using MkDocs 1.6.1 and GitHub Pages. The
+[Actions workflow](https://github.com/jrm-project/jrm-copilot-context/blob/main/.github/workflows/pages.yml)
+builds and deploys after approved documentation changes reach public `main`;
+private-to-public synchronization remains a separate manual review process.
+The workflow has no private-repository access or long-lived deploy
+credentials. It rejects unapproved files under `docs/`, scans approved source
+and generated output for potential credentials, checks local HTML links, and
+deploys only after the build and validation jobs succeed. The bundled
+highlighting CDN is disabled; the site loads no external JavaScript.
+
+The public website is
+<https://jrm-project.github.io/jrm-copilot-context/>. Its bootstrap,
+Copilot context, As-Built, Functional Design and Admin Guide pages are
+generated directly from the public Markdown; the raw files remain accessible
+in the repository. `manifest.json` records the public commit, publication
+timestamp, document paths and URLs, and SHA-256 hashes of each committed
+Markdown blob. Its `source_revision` is `null` because the public documents do
+not establish an exact private source commit. Verify the Pages Actions run
+and unauthenticated HTTP retrieval separately; the public commit or a local
+build alone does not prove deployment.
+
 ## Historical baseline: 24 November 2026
 
 **Status:** Historical operational baseline
