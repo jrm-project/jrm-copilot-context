@@ -78,9 +78,13 @@ builds and deploys after approved documentation changes reach public `main`;
 private-to-public synchronization remains a separate manual review process.
 The workflow has no private-repository access or long-lived deploy
 credentials. It rejects unapproved files under `docs/`, scans approved source
-and generated output for potential credentials, checks local HTML links, and
-deploys only after the build and validation jobs succeed. The bundled
-highlighting CDN is disabled; the site loads no external JavaScript.
+and generated output for potential credentials, checks required source and
+rendered sections, runs focused tests, validates local HTML links, and deploys
+only after these pre-deployment checks succeed. A post-deployment job makes
+unauthenticated HTTP requests to each page and raw Markdown URL, verifies the
+published commit and document hashes, checks internal links and crawler
+restrictions, and reports actionable failures. The bundled highlighting CDN
+is disabled; the site loads no external JavaScript.
 
 The public website is
 <https://jrm-project.github.io/jrm-copilot-context/>. Its bootstrap,
@@ -88,10 +92,15 @@ Copilot context, As-Built, Functional Design and Admin Guide pages are
 generated directly from the public Markdown; the raw files remain accessible
 in the repository. `manifest.json` records the public commit, publication
 timestamp, document paths, commit-pinned raw Markdown URLs, and SHA-256 hashes
-of each committed Markdown blob. Its `source_revision` is `null` because the
-public documents do not establish an exact private source commit. Verify the
-Pages Actions run and unauthenticated HTTP retrieval separately; the public
-commit or a local build alone does not prove deployment.
+of each committed Markdown blob. Its top-level `source_revision` is `null`
+because the curated set has no single private source revision that the public
+build can independently verify; section-level provenance may appear in
+document text. Verify the Pages Actions run and unauthenticated HTTP retrieval
+separately; the public commit or a local build alone does not prove
+deployment. The site has no
+`robots.txt`; no `noindex` directive was found, and its sitemap is publicly
+retrievable. An absent `robots.txt` does not restrict ordinary direct HTTP
+retrieval.
 
 ## Historical baseline: 24 November 2026
 

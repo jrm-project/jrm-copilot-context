@@ -13,6 +13,7 @@ documented_status:
 live_runtime_state: not_verified_by_this_document
 private_to_public_sync: manual; no autonomous synchronization is enabled
 production_changes: require explicit authorization
+public_context_scope: curated read-only context; not a private source checkout
 ```
 
 ## Authority and use
@@ -41,3 +42,13 @@ The same Markdown files remain available from the
 [raw Markdown](https://raw.githubusercontent.com/jrm-project/jrm-copilot-context/main/docs/index.md).
 The machine-readable `manifest.json` at the site root lists published
 documents, URLs, hashes, and the public source commit.
+
+## When private repository access is unavailable
+
+These public pages provide approved, curated technical context without
+requiring private repository access. They are not an exhaustive source
+checkout and do not establish current runtime state. Do not claim to have
+reviewed private application source, made a source change, or verified live
+operation from these pages alone. For information not covered here, ask an
+authorized maintainer to verify the relevant source or live state and provide
+an approved finding.
