@@ -1,21 +1,70 @@
 # JRM Functional Design
 
-## Historical snapshot and operational safety
+## Reconciled design context: 7 December 2026
 
-This public document is a historical snapshot and may not reflect the current
-JRM design, implementation, testing or deployment. Do not treat the material
-below as current operational instructions.
+This public overview summarizes selected private design and source evidence.
+The private Functional Design is authoritative. The original public design
+below is retained as historical context; its older Test 1/Test 2 procedures
+and implementation claims are superseded where they conflict with this update.
+Design intent, source implementation, testing and deployment are distinct.
+Verify private documentation and live state before acting.
 
-Private JRM documentation records that Test 1 and Test 2 were decommissioned
-on 7 December 2026 and that a temporary Production-only website release
-workflow was adopted. It also records that Research-to-JRM ingestion was
-disabled and must not be redirected to Production. References below to active
-Test 1 or Test 2 environments, promotion through them, release identities and
-service status are historical.
+### Application and workshop
 
-Verify the authoritative private documentation and live state before acting.
-This notice does not establish current deployment or service health. Production
-changes require explicit authorization.
+- **Implemented in source:** motorcycle service booking, booking-scoped
+  customer access and conversation, Admin and Mechanic interfaces, and
+  procurement foundations. Staff accounts can have Admin, Mechanic or both
+  roles, but portal sessions and authorization remain separate.
+- **Designed and recorded as deployed at dated checkpoints:** the simplified
+  booking MVP and staff-account management. Current deployment requires live
+  verification. A public booking reference is not an access credential;
+  customer-visible conversation must remain separate from private notes.
+- **Designed, not yet implemented:** an email-based follow-up replacing the
+  customer-facing online conversation. Until implemented, the existing
+  conversation remains the applicable behavior. Mailbox collection and live
+  configuration require separate approval.
+- Workshop booking lifecycle, booking-part state and procurement state are
+  distinct. Fitment must not be represented as verified without evidence.
+- The workshop interface is task-oriented rather than an unrestricted Admin
+  view. Reconciliation and supersession preserve booking-part history;
+  superseded parts must not be offered for mechanic actions.
+- The private design contains earlier mechanic-interface status text that
+  predates the mechanic routes now present in source. Neither that older text
+  nor the presence of routes alone establishes the currently deployed state.
+
+### Research and local development
+
+- Research discovery, document retrieval, candidate generation, deterministic
+  validation and human promotion are separate stages. Search snippets and
+  model assertions are not source evidence. Eligible catalogue promotion
+  requires explicit Admin approval.
+- Source implements a versioned research evidence boundary; category-specific
+  authority assessment and independent multi-family corroboration remain
+  deferred. Research-to-JRM ingestion was disabled at the documented
+  transition and must not be redirected to Production.
+- A bounded local inference and search interface is designed for development
+  assistance. Model output is untrusted and must be checked against source.
+  Benchmark results and limitations are summarized in
+  [JRM As-Built](./JRM_AS_BUILT.md); no primary or fallback model was selected
+  under the documented health gate.
+- A read-only context inspection tool exists in private source. Autonomous
+  context publication and scheduling are not implemented or enabled.
+
+### Temporary Production-only workflow
+
+Test 1 and Test 2 were retired at the recorded 7 December 2026 transition.
+The temporary workflow requires relevant local tests, code review, a verified
+Production backup and rollback readiness, an immutable release from the exact
+reviewed commit, guarded authorized Production deployment, and status and
+smoke checks. Do not recreate the retired environments or enable an ingestion
+target without separate approval and design review.
+
+### Operations console
+
+The private design includes a read-only status dashboard and proposes broader
+operations controls. A read-only dashboard was recorded as deployed. Verify
+current network and access safeguards before use; do not infer that proposed
+release or documentation controls are implemented.
 
 **Purpose:** Defines what JRM is intended to do, why the capability exists, the expected user and operational behaviour, and the acceptance criteria that govern implementation.
 
@@ -186,7 +235,8 @@ Validation should include as applicable:
 
 ### 2.7 Promotion workflow
 
-The intended lifecycle is:
+The following is the historical, pre-transition lifecycle. It is superseded
+by the temporary Production-only workflow above:
 
 ```text
 Functional intent
@@ -220,7 +270,8 @@ Final As-Built reconciliation
 Publish operational documentation
 ```
 
-Application releases must continue to follow the established immutable-release rule. The release tested in the test environments is the release promoted onward; do not rebuild between environments.
+The immutable-release principle remains, but Test 1 and Test 2 are no longer
+deployment targets during the temporary Production-only mode.
 
 ### 2.8 Documentation promotion gates
 

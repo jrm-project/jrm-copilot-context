@@ -1,23 +1,75 @@
 # JRM As-Built
 
-## Historical snapshot and operational safety
+## Reconciled status: 7 December 2026
 
-This public document is a historical snapshot and may not reflect the current
-JRM design, implementation, testing or deployment. Do not treat the material
-below as current operational instructions.
+This section summarizes dated private documentation and source evidence, not
+live observations made for this public update. Verify current state before
+acting. The remaining 24 November 2026 inventory, release snapshots, tool
+versions and procedures below are historical and are superseded where they
+conflict with this section.
 
-Private JRM documentation records that Test 1 and Test 2 were decommissioned
-on 7 December 2026 and that a temporary Production-only website release
-workflow was adopted. It also records that Research-to-JRM ingestion was
-disabled and must not be redirected to Production. References below to active
-Test 1 or Test 2 environments, promotion through them, release identities and
-service status are historical.
+### Website and operations
 
-Verify the authoritative private documentation and live state before acting.
-This notice does not establish current deployment or service health. Production
-changes require explicit authorization.
+- Private records state that Test 1 and Test 2 were decommissioned on
+  7 December 2026. A temporary Production-only website release workflow
+  replaces promotion through those environments. Restoring them requires
+  separate approval.
+- Production releases remain immutable and use guarded deployment, with local
+  tests, code review, verified backup and rollback readiness before release,
+  followed by status and smoke checks. Production changes require explicit
+  authorization.
+- A read-only operations dashboard has been deployed. Verify current network
+  exposure and access safeguards before use.
+- Private deployment records describe the booking MVP and staff-account
+  management as deployed at their respective December checkpoints. Those
+  records are not a claim about the active release now.
 
-**Status:** Verified operational baseline
+### Application
+
+- Source includes motorcycle booking, customer booking access and messaging,
+  Admin and Mechanic portals, catalogue and parts, and procurement support.
+  Admin and Mechanic are distinct authorization roles with separate portal
+  sessions. A role does not grant the other portal's permissions.
+- Booking references are not access credentials. Customer-visible messages
+  and private workshop notes are separate. Catalogue and research candidates
+  remain subject to review before eligible promotion.
+- The private design includes a proposed email-based booking follow-up. It is
+  explicitly not yet implemented in that design; do not describe the proposal
+  as deployed.
+
+### Research and local AI
+
+- A separate Research/Agent host uses Ollama for local inference and SearXNG
+  for search. Private records identify `qwen3:14b` as the Research API model
+  at the recorded December checks. The Research service has a separate
+  immutable-release process.
+- Research-to-JRM ingestion was disabled during the transition and must not
+  be redirected to Production. The source contains a versioned evidence
+  ingestion boundary and an Admin review gate; their presence does not prove a
+  live ingestion path is enabled or a claim was promoted.
+- Local development tools and a bounded MCP interface exist in source, and a
+  Research release containing local-AI support was recorded as deployed.
+  The revised benchmark tested limited fixtures on Research. Qwen3-Coder and
+  Qwen4 each passed 8/8 checks in a repeated run, but Research health requests
+  timed out during inference; the health gate yielded no primary or fallback.
+  The results do not establish general accuracy or suitability for
+  autonomous publication.
+- The public-context inspector is read-only and has no approved managed
+  regions. An autonomous publisher and schedule have not been implemented or
+  enabled. The recent public notices and reconciliation are manual changes.
+
+### Provenance and limitations
+
+This summary uses the private source and documentation available at commit
+`4721ed0e4450ed513e3857219618991ca4e87175`; its branch was ahead of private
+`origin/main` during review. It does not imply that the entire commit was
+merged, tested, applied to a database or deployed. Individual deployment
+statements above refer to dated private records. The public documentation is
+curated, not an exhaustive mirror.
+
+## Historical baseline: 24 November 2026
+
+**Status:** Historical operational baseline
 **Checkpoint:** 24 November 2026, Auckland
 **Repository host:** GitHub
 **Repository:** `git@github.com:jrm-project/jrm.git`
@@ -138,7 +190,7 @@ feature/admin-navigation
 feature/jrm-status-v0.3
 ```
 
-## 6. Current immutable application release
+## 6. Historical immutable application release
 
 All three website environments currently run the same immutable application release:
 
@@ -533,7 +585,10 @@ Do **not** add any of the following to this repository or this document:
 
 This document may record secret *locations* and environment-variable *names* where operationally useful, but not values.
 
-## 16. Standard change workflow
+## 16. Historical change workflow
+
+The following Test 1/Test 2 promotion procedure is retained as history and
+must not be used during the temporary Production-only operating mode.
 
 Before any change:
 
@@ -655,7 +710,7 @@ The following details are intentionally **not guessed** and should be added when
 
 Do not fill these gaps from memory. Retrieve live evidence when a gap becomes relevant.
 
-## 20. Current checkpoint
+## 20. Historical checkpoint
 
 At the final verified checkpoint:
 

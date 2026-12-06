@@ -1,25 +1,31 @@
 # JRM Copilot Context
 
-## Historical snapshot and operational safety
-
-This public document is a historical snapshot and may not reflect the current
-JRM design, implementation, testing or deployment. Do not treat the material
-below as current operational instructions.
-
-Private JRM documentation records that Test 1 and Test 2 were decommissioned
-on 7 December 2026 and that a temporary Production-only website release
-workflow was adopted. It also records that Research-to-JRM ingestion was
-disabled and must not be redirected to Production. References below to active
-Test 1 or Test 2 environments, promotion through them, release identities and
-service status are historical.
-
-Verify the authoritative private documentation and live state before acting.
-This notice does not establish current deployment or service health. Production
-changes require explicit authorization.
-
 Public technical context for the JRM project.
 
-This repository provides Copilot and other web-accessible tools with authoritative technical context for JRM without exposing the private application source repository.
+This repository provides Copilot and other web-accessible tools with a curated
+technical overview without exposing the private application source repository.
+The private repository is authoritative; this public context is not a
+substitute for it or for live verification.
+
+## Status and scope
+
+The public documents include a reconciliation against private documentation
+available on 7 December 2026. They also retain older material identified as
+historical; older operating instructions and deployment snapshots must not be
+treated as current. This reconciliation is not an exhaustive copy of the
+private documentation.
+
+Private records describe a temporary Production-only website workflow.
+Test 1 and Test 2 were retired, and Research-to-JRM ingestion was disabled;
+neither should be reinstated or redirected without separate approval. Current
+deployment and service health require live verification. Production changes
+require explicit authorization.
+
+JRM supports motorcycle service bookings and workshop and administrative
+workflows, with a separate Research/Agent system for evidence-assisted
+catalogue work. Local models may assist development, but model output is
+untrusted and does not establish system state. Automatic public-context
+publication is not implemented or enabled.
 
 ## Start here
 

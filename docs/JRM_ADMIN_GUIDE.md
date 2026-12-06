@@ -1,24 +1,19 @@
 # JRM Administration Guide
 
-## Historical snapshot and operational safety
+## Reconciliation and operational safety
 
-This public document is a historical snapshot and may not reflect the current
-JRM design, implementation, testing or deployment. Do not treat the material
-below as current operational instructions.
+This guide contains selected updates from private documentation available on
+7 December 2026; other material is retained from the 24 November snapshot.
+It is not a complete replacement for the private Admin Guide. Verify the
+deployed version and current private guidance before operating JRM.
 
-Private JRM documentation records that Test 1 and Test 2 were decommissioned
-on 7 December 2026 and that a temporary Production-only website release
-workflow was adopted. It also records that Research-to-JRM ingestion was
-disabled and must not be redirected to Production. References below to active
-Test 1 or Test 2 environments, promotion through them, release identities and
-service status are historical.
-
-Verify the authoritative private documentation and live state before acting.
-This notice does not establish current deployment or service health. Production
-changes require explicit authorization.
+Test 1 and Test 2 were retired at the recorded transition; Research-to-JRM
+ingestion was disabled and must not be redirected to Production. Current
+deployment and service health require live verification. Production changes
+require explicit authorization.
 
 **Purpose:** Operator guide for the JRM Administration interface
-**Scope:** Current administrator-visible functions verified from JRM source and templates on 24 November 2026
+**Scope:** Selected administrator-visible functions from dated source and documentation
 **Source of truth:** `jrm-project/jrm`
 
 > This guide explains how to operate the JRM Admin interface. It documents verified behaviour from the current application implementation. If the interface or implementation differs from this guide, stop and verify the deployed version before acting.
@@ -85,7 +80,12 @@ Use the Dashboard as the first operational check after signing in. The **Attenti
 
 ### 3.1 Booking list
 
-The Bookings page lists service requests with the newest first.
+The Bookings page prioritises new requests, then requests awaiting the
+customer, other active bookings, and finally completed or cancelled bookings.
+Within each group, the newest submissions appear first.
+
+Filters include customer, motorcycle, reference, submission date range and
+customer-facing status.
 
 For each booking it displays:
 
@@ -93,8 +93,13 @@ For each booking it displays:
 - creation time;
 - customer name and phone number;
 - motorcycle year, manually entered make and model;
+- requested job type;
 - preferred service date;
-- booking status.
+- customer-facing booking status;
+- unread customer-message count, when applicable.
+
+New bookings use sequential public references; existing `JRM-*` references
+remain valid. A reference is not an access credential.
 
 Select the booking reference to open the Booking Detail page.
 
@@ -113,6 +118,7 @@ It contains:
 - expected service checklist;
 - booking-part preparation;
 - internal notes;
+- customer-visible conversation;
 - research tasks;
 - status history.
 
@@ -122,12 +128,17 @@ It contains:
 2. Select the required value from **Booking status**.
 3. Select **UPDATE STATUS**.
 
+The customer-facing labels are **New**, **Awaiting Customer**,
+**In Discussion**, **Confirmed**, **Completed** and **Cancelled**. Retaining
+the current label preserves any more specific internal status. Selecting a
+different label changes to its canonical internal status.
+
 When the status actually changes, JRM:
 
 - updates the booking status and modification time;
 - writes an entry to `booking_status_history` with the old and new status;
-- records the change as made by `admin`;
-- calls the booking status notification process.
+- records the change as made by the signed-in administrator;
+- sends a customer notification for Confirmed and Cancelled transitions.
 
 **Important:** A status change can trigger an external customer notification. Treat status changes as customer-facing actions, not merely internal labels.
 
@@ -139,7 +150,10 @@ Booking Detail displays the customer name, phone, email, address and service add
 
 The motorcycle section displays the customer-entered year, make, model, variant, engine size, registration, VIN and odometer where supplied.
 
-These customer-entered details are separate from the controlled motorcycle catalogue until the booking is linked to a catalogue variant.
+A listed model can be associated with the customer's motorcycle, but this
+does not link a specific catalogue variant or verify the entered year. An
+unlisted make/model remains a manual entry and does not create a catalogue
+record.
 
 ### 3.5 Link a booking to a catalogue variant
 
@@ -259,6 +273,22 @@ JRM prefixes the stored description with the booking ID. If the booking is alrea
 
 Status History provides a chronological audit trail of booking status changes, including the new status, timestamp and recorded changer.
 
+### 3.13 Customer conversation
+
+Customer-visible conversation is separate from private internal workshop
+notes. Staff can read and reply from the booking; messages are recorded before
+email delivery is attempted. The booking list shows unread customer-message
+counts until the booking is opened. Do not put private workshop notes in a
+customer-visible reply.
+
+### 3.14 Customer access recovery
+
+Customers can request a new access link using the booking reference and email
+address already stored on the booking. The public response does not reveal
+whether a match exists. For a match, a new link is sent to the stored address
+and prior access tokens for that booking are revoked. The public reference
+alone is not an access credential.
+
 ---
 
 ## 4. Parts
@@ -306,7 +336,18 @@ Enter the manufacturer name and select **ADD MAKE**.
 
 The manufacturer slug is generated from the name. Duplicate manufacturers are rejected.
 
-### 5.2 Add a motorcycle variant
+The manufacturer list also allows activation and deactivation. Deactivation
+removes the manufacturer from new public booking choices without deleting
+catalogue records or changing existing bookings.
+
+### 5.2 Manage booking model availability
+
+Use **Make and model options** to search and activate or deactivate a model.
+New booking forms offer active models under active manufacturers. This
+availability setting does not establish verified year, variant, market or
+fitment coverage.
+
+### 5.3 Add a motorcycle variant
 
 Select **ADD VARIANT**, then complete the applicable fields:
 
@@ -327,7 +368,7 @@ If the model does not already exist beneath the selected manufacturer, JRM creat
 
 A manually created variant is saved with verification status `manually_verified`.
 
-### 5.3 Variant details
+### 5.4 Variant details
 
 The variant detail page displays:
 
@@ -341,7 +382,7 @@ The variant detail page displays:
 - specifications;
 - part fitments.
 
-### 5.4 Add or update a specification
+### 5.5 Add or update a specification
 
 Enter:
 
@@ -360,7 +401,7 @@ Administrator-saved specifications are marked `manually_verified`.
 
 **Operating guidance:** Record the source/evidence note whenever practical. Manual verification status should reflect an actual administrator verification step, not assumption.
 
-### 5.5 Add a part fitment
+### 5.6 Add a part fitment
 
 Choose:
 
@@ -376,7 +417,7 @@ If the chosen verification status is anything other than `unverified`, JRM recor
 
 The same part and position cannot be entered twice for a variant.
 
-### 5.6 Update a fitment
+### 5.7 Update a fitment
 
 An existing fitment can have its verification status and notes changed. Select **SAVE FITMENT** to save it.
 
@@ -469,6 +510,12 @@ Review:
 - cited source links;
 - any detected conflict with existing trusted data.
 
+For version 2.0 submissions, also review evidence quality and rules version,
+the exact retained passage, its stance and locator, and fetched-source
+metadata. Each submission represents one atomic claim. A passage is evidence
+only when its fetched source and passage have passed JRM validation; search
+snippets are not evidence.
+
 If the submission is `pending` or `conflict`, the administrator can enter a review note/rejection reason and choose:
 
 - **APPROVE AND PROMOTE**
@@ -491,6 +538,13 @@ If no reason is entered, JRM stores `Rejected by administrator.`
 For a `vehicle_specification` submission, approval can insert or update a specification and marks the resulting trusted value as `supplier_verified`, with a source note referencing the approved research submission.
 
 For a `part_fitment` submission, approval can insert or update a fitment and marks it `supplier_verified`, including verification time and `verified_by='approved research'`.
+
+Version 2.0 evidence marked `invalid`, `insufficient`, `conflicted` or
+`applicability_uncertain` cannot be promoted. `supported_single_family` is an
+evidence state, not approval; an administrator must still review and approve
+the claim. Legacy version 1.0 submissions remain `unassessed` and retain
+their existing review behavior. Research does not create controlled parts;
+a fitment claim must resolve to an active JRM part.
 
 If the candidate conflicts with an existing trusted value:
 
@@ -758,7 +812,21 @@ Recent email activity lists up to the latest **100** email log entries, includin
 
 ### Purpose
 
-The Security page changes the JRM application password. Cloudflare Access remains the first authentication layer where configured in the deployed environment.
+The Security page manages staff accounts and changes the signed-in
+administrator's JRM password. Cloudflare Access remains the first
+authentication layer where configured in the deployed environment.
+
+### Manage staff accounts
+
+Create a staff account with a name, username or email, initial password and
+Admin access, Mechanic access, or both. Each portal requires its own sign-in.
+Use **Edit** to change account details, roles or active state, and
+**Reset password** to set a new password. Changes to access, active state or
+password revoke existing sessions.
+
+Deleting an account disables access while retaining identity records needed
+for historical references. JRM prevents the last active Admin from being
+disabled, deleted or stripped of Admin access.
 
 ### Password requirements
 
@@ -767,7 +835,7 @@ A new JRM password must:
 - contain at least **14 characters**;
 - contain both uppercase and lowercase letters;
 - contain at least one number;
-- differ from the current password.
+- differ from the current password when changing or resetting it.
 
 ### Change the password
 
@@ -869,3 +937,16 @@ Whenever a change modifies an Admin screen, field, button, workflow, validation 
 4. publish the current guide to the public Copilot context repository after the authoritative private documentation is committed.
 
 Do not document proposed functionality as though it is already implemented.
+
+## Operations and public-context status
+
+The separately documented operations dashboard is read-only and shows
+Production, retired Test entries and Research-related status. Its status
+display may be cached; a failed or stale collection must not be interpreted
+as a current healthy result. Verify current network and access safeguards
+before use.
+
+The private public-context inspector checks committed, explicitly listed
+regions only. It does not publish, verify remote freshness or approve
+disclosure. Its initial manifest has no approved regions. No unattended
+publisher or schedule is implemented or enabled.
