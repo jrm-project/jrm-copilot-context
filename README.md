@@ -40,11 +40,15 @@ provides a rendered bootstrap and the approved technical documents:
 - [Administrator Guide](https://jrm-project.github.io/jrm-copilot-context/JRM_ADMIN_GUIDE/)
 - [JSON publication manifest](https://jrm-project.github.io/jrm-copilot-context/manifest.json)
 
+Assistants without private-repository access can use the public bootstrap for
+curated background; it explains the limits on source and live-state claims.
+
 The Markdown sources remain available in this repository and through GitHub's
 raw-content service. The manifest includes the exact public commit and
 commit-pinned raw Markdown URLs and SHA-256 hashes of each committed Markdown
-document; its private source revision is `null` unless independently
-verifiable.
+document. Its top-level private `source_revision` is `null` because the
+curated set has no single private source revision that the public build can
+independently verify; section-level provenance may appear in document text.
 
 ## Important
 
@@ -82,10 +86,13 @@ The website is built from the allowlisted Markdown in this public repository
 with MkDocs and deployed to GitHub Pages by
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on changes to
 `main`. The workflow checks the publication file allow-list, scans source and
-generated output for potential credentials, builds strictly, checks local
-HTML links, and deploys only after all checks succeed. A failed build or scan
-does not reach the Pages deployment step, leaving the last successful site
-unchanged.
+generated output for potential credentials, requires non-empty documents and
+key sections, runs focused tests, builds strictly, and checks rendered local
+HTML links before deployment. After deployment, an unauthenticated smoke check
+verifies the homepage, document routes, manifest commit, required rendered
+sections, commit-pinned Markdown hashes, internal links and crawler
+restrictions. A failed build or scan does not reach the Pages deployment step,
+leaving the last successful site unchanged.
 
 The workflow has no private-repository access and does not synchronize
 documentation. Private-to-public synchronization remains a separately
@@ -97,16 +104,22 @@ To validate locally, install `requirements-docs.txt`, then run:
 
 ```text
 python -m pip install -r requirements-docs.txt
+python -m unittest discover -s tests -p 'test_publish_docs.py' -v
 python tools/publish_docs.py check
 mkdocs build --strict
 python tools/publish_docs.py check --site-dir site
 python tools/publish_docs.py manifest --site-dir site
 ```
 
+After a Pages deployment, independently verify its published revision with:
+
+```text
+python tools/publish_docs.py verify-published --expected-commit <published-public-commit>
+```
+
 The manifest is generated during each build. It records a UTC publication
 timestamp, the checked-out public commit, document paths and public URLs, and
 commit-pinned raw Markdown URLs and SHA-256 hashes of the exact committed
 Markdown blobs. It does not infer a private source revision from dates or
-prose. Verify deployment separately
-from the Actions run and unauthenticated HTTPS requests to the Pages site,
-raw Markdown, and manifest URLs.
+prose. The remote verification command uses ordinary unauthenticated HTTPS
+requests; an Actions success records that this post-deploy check also passed.
