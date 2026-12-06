@@ -1,0 +1,68 @@
+name: Publish documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "requirements-docs.txt"
+      - "tools/publish_docs.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the public source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Install documentation builder
+        run: python -m pip install -r requirements-docs.txt
+      - name: Validate approved Markdown and scan for secrets
+        run: python tools/publish_docs.py check
+      - name: Build static documentation
+        run: mkdocs build --strict --site-dir site
+      - name: Validate rendered pages, links, scripts, and secrets
+        run: python tools/publish_docs.py check --site-dir site
+      - name: Generate the publication manifest
+        run: python tools/publish_docs.py manifest --site-dir site --public-commit "$GITHUB_SHA"
+      - name: Recheck the complete publication artifact
+        run: python tools/publish_docs.py check --site-dir site
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

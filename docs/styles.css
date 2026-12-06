@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+}
+
+.wy-nav-content {
+  max-width: 62rem;
+}
+
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+}
+
+pre {
+  overflow-x: auto;
+}

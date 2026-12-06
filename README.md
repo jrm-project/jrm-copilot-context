@@ -24,17 +24,26 @@ require explicit authorization.
 JRM supports motorcycle service bookings and workshop and administrative
 workflows, with a separate Research/Agent system for evidence-assisted
 catalogue work. Local models may assist development, but model output is
-untrusted and does not establish system state. Automatic public-context
-publication is not implemented or enabled.
+untrusted and does not establish system state. Automatic synchronization from
+private JRM documentation is not implemented or enabled; the Pages site is
+built only from committed Markdown already in this public repository.
 
 ## Start here
 
-For any JRM session, read these documents first:
+The [GitHub Pages documentation site](https://jrm-project.github.io/jrm-copilot-context/)
+provides a rendered bootstrap and the approved technical documents:
 
-1. [Copilot operating context](docs/COPILOT_CONTEXT.md)
-2. [JRM Functional Design](docs/JRM_FUNCTIONAL_DESIGN.md)
-3. [JRM as-built technical documentation](docs/JRM_AS_BUILT.md)
-4. [JRM Administration Guide](docs/JRM_ADMIN_GUIDE.md)
+- [Copilot bootstrap](https://jrm-project.github.io/jrm-copilot-context/)
+- [Copilot operating context](https://jrm-project.github.io/jrm-copilot-context/COPILOT_CONTEXT/)
+- [JRM As-Built](https://jrm-project.github.io/jrm-copilot-context/JRM_AS_BUILT/)
+- [Functional Design](https://jrm-project.github.io/jrm-copilot-context/JRM_FUNCTIONAL_DESIGN/)
+- [Administrator Guide](https://jrm-project.github.io/jrm-copilot-context/JRM_ADMIN_GUIDE/)
+- [JSON publication manifest](https://jrm-project.github.io/jrm-copilot-context/manifest.json)
+
+The Markdown sources remain available in this repository and through GitHub's
+raw-content service. The manifest includes the exact public commit and
+SHA-256 hashes of each committed Markdown document; its private source
+revision is `null` unless independently verifiable.
 
 ## Important
 
@@ -65,3 +74,37 @@ The JRM application source repository is private:
 `jrm-project/jrm`
 
 Do not assume access to the private repository merely because this public context repository is accessible.
+
+## Publication and maintenance
+
+The website is built from the allowlisted Markdown in this public repository
+with MkDocs and deployed to GitHub Pages by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) on changes to
+`main`. The workflow checks the publication file allow-list, scans source and
+generated output for potential credentials, builds strictly, checks local
+HTML links, and deploys only after all checks succeed. A failed build or scan
+does not reach the Pages deployment step, leaving the last successful site
+unchanged.
+
+The workflow has no private-repository access and does not synchronize
+documentation. Private-to-public synchronization remains a separately
+reviewed manual process. Additions under `docs/` fail closed until the
+publication allow-list and review are deliberately updated. No external
+JavaScript libraries are loaded by the site.
+
+To validate locally, install `requirements-docs.txt`, then run:
+
+```text
+python -m pip install -r requirements-docs.txt
+python tools/publish_docs.py check
+mkdocs build --strict
+python tools/publish_docs.py check --site-dir site
+python tools/publish_docs.py manifest --site-dir site
+```
+
+The manifest is generated during each build. It records a UTC publication
+timestamp, the checked-out public commit, document paths and public URLs, and
+SHA-256 hashes of the exact committed Markdown blobs. It does not infer a
+private source revision from dates or prose. Verify deployment separately
+from the Actions run and unauthenticated HTTPS requests to the Pages site,
+raw Markdown, and manifest URLs.
