@@ -86,6 +86,11 @@ published commit and document hashes, checks internal links and crawler
 restrictions, and reports actionable failures. The bundled highlighting CDN
 is disabled; the site loads no external JavaScript.
 
+The build and artifact checks gate deployment, so failures in those checks
+preserve the previous site. The remote verification job runs after deployment;
+if it fails, it marks the workflow unsuccessful but does not automatically
+roll back the Pages artifact.
+
 The public website is
 <https://jrm-project.github.io/jrm-copilot-context/>. Its bootstrap,
 Copilot context, As-Built, Functional Design and Admin Guide pages are
