@@ -1,5 +1,22 @@
 # JRM Functional Design
 
+## Historical snapshot and operational safety
+
+This public document is a historical snapshot and may not reflect the current
+JRM design, implementation, testing or deployment. Do not treat the material
+below as current operational instructions.
+
+Private JRM documentation records that Test 1 and Test 2 were decommissioned
+on 7 December 2026 and that a temporary Production-only website release
+workflow was adopted. It also records that Research-to-JRM ingestion was
+disabled and must not be redirected to Production. References below to active
+Test 1 or Test 2 environments, promotion through them, release identities and
+service status are historical.
+
+Verify the authoritative private documentation and live state before acting.
+This notice does not establish current deployment or service health. Production
+changes require explicit authorization.
+
 **Purpose:** Defines what JRM is intended to do, why the capability exists, the expected user and operational behaviour, and the acceptance criteria that govern implementation.
 
 **Authoritative repository:** `jrm-project/jrm`
